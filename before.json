@@ -1,0 +1,22 @@
+{
+  "openapi": "3.0.4",
+  "info": {"title": "Synthetic Inventory API", "version": "1.0.0"},
+  "paths": {
+    "/items": {
+      "get": {
+        "parameters": [{"name": "region", "in": "query", "schema": {"type": "string"}}],
+        "responses": {"200": {"description": "Items"}}
+      }
+    },
+    "/stock/refresh": {
+      "post": {
+        "responses": {"202": {"description": "Accepted"}}
+      }
+    },
+    "/reports": {
+      "get": {
+        "responses": {"200": {"description": "Reports"}}
+      }
+    }
+  }
+}

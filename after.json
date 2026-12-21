@@ -1,0 +1,29 @@
+{
+  "openapi": "3.1.1",
+  "info": {"title": "Synthetic Inventory API", "version": "2.0.0"},
+  "paths": {
+    "/items": {
+      "get": {
+        "parameters": [{"$ref": "#/components/parameters/Region"}],
+        "responses": {"200": {"description": "Items"}}
+      }
+    },
+    "/stock/refresh": {
+      "post": {
+        "requestBody": {"$ref": "#/components/requestBodies/Refresh"},
+        "responses": {"202": {"description": "Accepted"}}
+      }
+    }
+  },
+  "components": {
+    "parameters": {
+      "Region": {"name": "region", "in": "query", "required": true, "schema": {"type": "string"}}
+    },
+    "requestBodies": {
+      "Refresh": {
+        "required": true,
+        "content": {"application/json": {"schema": {"type": "object"}}}
+      }
+    }
+  }
+}
